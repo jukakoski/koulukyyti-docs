@@ -11,7 +11,8 @@ Koulukyyti-sovelluksen ohjeet. Sovellus hakee ne tästä reposta, joten ohjeita 
 
 - Polku on `<kieli>/<tunnus>.md`, esimerkiksi `fi/_0001.md`. Älä siirrä tai nimeä tiedostoja uudelleen, koska asennetut sovellukset hakevat ne näillä nimillä.
 - Roolin oma versio on `<tunnus>-<versio>.md`, esimerkiksi `_0002-readonly.md` niille, jotka eivät voi muokata sopimuksia.
-- `guides.json` luettelee ohjeet, joita sovellus käyttää. Lisää uusi ohje myös sinne.
+- `guides.json` luettelee ohjeet, joita sovellus käyttää. Lisää uusi ohje myös sinne. Kohdassa `knownMissing` ovat puutteet, joista tarkistus vain varoittaa.
+- Kielet ovat suomi (`fi`), englanti (`en`) ja ruotsi (`sv`).
 
 ## Tarkistus
 
