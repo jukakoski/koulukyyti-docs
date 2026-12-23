@@ -1,6 +1,6 @@
 {
   "languages": ["fi", "en", "sv"],
-  "knownMissing": ["sv/_0010"],
+  "knownMissing": [],
   "guides": {
     "_0001": "Kysymysmerkki: oppilaan perustiedot",
     "_0002": "Kysymysmerkki: sopimukset",
