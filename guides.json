@@ -1,0 +1,11 @@
+{
+  "languages": ["fi", "en"],
+  "guides": {
+    "_0001": "Kysymysmerkki: oppilaan perustiedot",
+    "_0002": "Kysymysmerkki: sopimukset",
+    "_0002-readonly": "Kysymysmerkki: sopimukset niille, jotka eivät voi muokata niitä",
+    "_0004": "Kysymysmerkki: huoltajat",
+    "_0010": "Huoltajan käyttöohje",
+    "koul-1112-ride-delay-warnings": "Kysymysmerkki: myöhästymisviestien asetukset"
+  }
+}
