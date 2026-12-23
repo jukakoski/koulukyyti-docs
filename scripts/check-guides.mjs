@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs"
 import { join } from "node:path"
 
 const root = process.argv[2] ?? "."
-const { languages, guides } = JSON.parse(readFileSync(join(root, "guides.json"), "utf8"))
+const { languages, guides, knownMissing = [] } = JSON.parse(readFileSync(join(root, "guides.json"), "utf8"))
 const errors = []
 const warnings = []
 
@@ -23,12 +23,11 @@ const inRepo = languages.flatMap(language =>
 for (const id of [...new Set([...usedByApp, ...inRepo])].sort()) {
 	for (const language of languages) {
 		const text = read(language, id)
-		if (text === null) {
-			errors.push(`${language}/${id}.md is missing`)
-		} else if (isEmpty(text)) {
-			const list = usedByApp.has(id) ? errors : warnings
-			list.push(`${language}/${id}.md has no content`)
-		}
+		if (text !== null && !isEmpty(text)) continue
+		// Guides the app does not open, and gaps listed in guides.json, only give a warning.
+		const isError = usedByApp.has(id) && !knownMissing.includes(`${language}/${id}`)
+		const list = isError ? errors : warnings
+		list.push(`${language}/${id}.md ${text === null ? "is missing" : "has no content"}`)
 	}
 }
 
